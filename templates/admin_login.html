@@ -1,0 +1,40 @@
+{% extends '1_base.html' %}
+
+{% block title %}Admin Login{% endblock %}
+
+{% block content %}
+
+<div style="min-height:550px;display:flex;align-items:center;justify-content:center;background:#f0fdf4;padding:20px;">
+
+    <div style="background:white;padding:40px;width:100%;max-width:400px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.15);">
+
+        <h1 style="text-align:center;color:#14532d;">Admin Login</h1>
+
+        <p style="text-align:center;color:gray;">Welcome Back! Login to NGO Dashboard</p>
+
+        {% if form.errors %}
+        <p style="color:red;text-align:center;">Invalid Username or Password!</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Username</label>
+            <input type="text" name="username" required
+            style="width:100%;padding:12px;margin:10px 0 20px;border:1px solid #ccc;border-radius:6px;">
+
+            <label>Password</label>
+            <input type="password" name="password" required
+            style="width:100%;padding:12px;margin:10px 0 20px;border:1px solid #ccc;border-radius:6px;">
+
+            <button type="submit"
+            style="width:100%;padding:13px;background:#14532d;color:white;border:none;border-radius:6px;font-size:17px;">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

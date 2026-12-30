@@ -1,0 +1,97 @@
+{% extends '1_base.html' %}
+{% load static %}
+
+{% block title %}Photo & Video Gallery | NGO Foundation{% endblock %}
+
+{% block content %}
+
+<center>
+    <h1>Photo & Video Gallery</h1>
+    <p>Glimpses Of Our Social Activities And Events</p>
+</center>
+
+<hr>
+
+<h2 style="text-align: center;">Our Photo Gallery</h2>
+
+<p style="text-align: center;">
+    Explore our social activities, educational programs
+    and community development work.
+</p>
+
+<div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap;">
+
+    <div style="text-align:center;">
+        <img src="{% static 'images/education.jpg' %}"
+             width="300" height="200"
+             style="object-fit:cover; border-radius:10px;"
+             alt="Children Education">
+
+        <h3>Education Activities</h3>
+        <p>Helping children through education.</p>
+    </div>
+
+    <div style="text-align:center;">
+        <img src="{% static 'images/helping.jpg' %}"
+             width="300" height="200"
+             style="object-fit:cover; border-radius:10px;"
+             alt="Helping Needy People">
+
+        <h3>Helping Needy People</h3>
+        <p>Supporting poor and needy families.</p>
+    </div>
+
+    <div style="text-align:center;">
+        <img src="{% static 'images/social-work.jpg' %}"
+             width="300" height="200"
+             style="object-fit:cover; border-radius:10px;"
+             alt="Social Work">
+
+        <h3>Social Activities</h3>
+        <p>Working together for a better society.</p>
+    </div>
+
+</div>
+<hr>
+
+<h2 style="text-align: center;">Our Video Gallery</h2>
+
+<p style="text-align: center;">Watch our NGO activities and social work videos.</p>
+
+<center>
+
+    <video width="560" height="315" controls>
+
+        <source src="{% static 'videos/ngo_video.mp4' %}" type="video/mp4">
+
+        Your browser does not support the video tag.
+
+    </video>
+
+</center>
+
+<hr>
+
+<h2 style="text-align: center;">Our Social Work Memories</h2>
+
+<p style="text-align: center;">
+    Every small effort makes a big difference.
+    Together we can bring happiness and positive
+    changes into people's lives.
+</p>
+
+<center>
+
+    <h2 style="text-align: center;">Be A Part Of Our Journey!</h2>
+
+    <a href="/volunteer/">Become A Volunteer</a>
+
+    |
+
+    <a href="/donate/">Donate Now</a>
+
+
+</center>
+<br></br>
+
+{% endblock %}

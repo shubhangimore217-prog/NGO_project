@@ -1,0 +1,83 @@
+{% extends '1_base.html' %}
+
+{% block title %}Contact Us | NGO Foundation{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <h1>Contact Us</h1>
+    <p>We Would Love To Hear From You!</p>
+</section>
+
+<section class="contact-section">
+
+    <h2>Get In Touch With Us</h2>
+
+    <p>
+        Have any questions or want to support our NGO?
+        Contact us today. We are always happy to help.
+    </p>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h3>Contact Information</h3>
+
+            <p><b>Address:</b> Ahilyanagar, Maharashtra, India</p>
+            <p><b>Email:</b> info@ngofoundation.org</p>
+            <p><b>Phone:</b> +91 9876543210</p>
+            <p><b>Working Hours:</b> Monday - Saturday</p>
+        </div>
+
+        <div class="contact-form">
+
+            <h3>Send Us A Message</h3>
+
+            {% if success %}
+                <h3 style="color: green;">
+                    {{ success }}
+                </h3>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <input type="text"
+                name="name"
+                placeholder="Your Full Name"
+                required>
+
+                <br><br>
+
+                <input type="email"
+                name="email"
+                placeholder="Your Email Address"
+                required>
+
+                <br><br>
+
+                <input type="text"
+                name="subject"
+                placeholder="Subject"
+                required>
+
+                <br><br>
+
+                <textarea name="message"
+                placeholder="Write Your Message"
+                rows="5"
+                required></textarea>
+
+                <br><br>
+
+                <button type="submit">Send Message</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

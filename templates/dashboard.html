@@ -1,0 +1,333 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}NGO Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+.dashboard-title{
+    font-weight:bold;
+    color:#172033;
+}
+.stat-card{
+    padding:23px;
+    border-radius:12px;
+    color:white;
+    box-shadow:0 4px 12px #00000012;
+    min-height:130px;
+}
+.stat-card h6{font-size:14px}
+.stat-card h2{font-weight:bold;margin-top:15px}
+.green{background:#16a085}
+.blue{background:#3498db}
+.orange{background:#e67e22}
+
+.panel{
+    background:white;
+    padding:22px;
+    border-radius:12px;
+    margin-top:25px;
+    box-shadow:0 3px 12px #0000000c;
+    overflow-x:auto;
+}
+.panel h4{
+    font-weight:bold;
+    color:#172033;
+    margin-bottom:20px;
+}
+.table th{
+    background:#172033;
+    color:white;
+    white-space:nowrap;
+}
+.table td{
+    vertical-align:middle;
+    white-space:nowrap;
+}
+.search-box{max-width:350px}
+</style>
+
+<h3 class="dashboard-title mb-4">Dashboard Overview</h3>
+
+<div class="row g-3">
+
+    <div class="col-md-4">
+        <div class="stat-card green">
+            <h6><i class="bi bi-people-fill"></i> Total Volunteers</h6>
+            <h2>{{ total_volunteers }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card blue">
+            <h6><i class="bi bi-cash-stack"></i> Total Donations</h6>
+            <h2>₹ {{ total_donations }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card orange">
+            <h6><i class="bi bi-envelope-fill"></i> Total Messages</h6>
+            <h2>{{ total_messages }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- LINE CHART -->
+
+{{ months|json_script:"months-data" }}
+{{ amounts|json_script:"amounts-data" }}
+
+<div class="panel">
+    <h4><i class="bi bi-graph-up"></i> Monthly Donations Analytics</h4>
+
+    <div style="height:350px; position:relative;">
+        <canvas id="donationChart"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const months = JSON.parse(
+        document.getElementById('months-data').textContent
+    );
+
+    const amounts = JSON.parse(
+        document.getElementById('amounts-data').textContent
+    );
+
+    new Chart(document.getElementById('donationChart'), {
+        type: 'line',
+
+        data: {
+            labels: months,
+
+            datasets: [{
+                label: 'Monthly Donations (₹)',
+                data: amounts,
+
+                borderColor: '#16a085',
+                backgroundColor: 'rgba(22,160,133,0.15)',
+                borderWidth: 3,
+
+                pointBackgroundColor: '#16a085',
+                pointBorderColor: '#ffffff',
+                pointRadius: 5,
+                pointHoverRadius: 8,
+
+                tension: 0.4,
+                fill: true
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+});
+</script>
+
+<!-- DONATIONS -->
+
+<div class="panel" id="donations">
+
+    <h4><i class="bi bi-cash-stack"></i> Manage Donations</h4>
+
+    <form method="GET" action="/dashboard/" class="d-flex gap-2 mb-3 flex-wrap">
+
+        <input class="form-control search-box"
+        type="text"
+        name="donation_search"
+        placeholder="Search Donation"
+        value="{{ donation_search }}">
+
+        <button class="btn btn-success">Search</button>
+
+        <a href="/dashboard/" class="btn btn-secondary">Reset</a>
+
+    </form>
+
+    <table class="table table-bordered table-hover">
+
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for donation in donations %}
+
+        <tr>
+            <td>{{ donation.name }}</td>
+            <td>{{ donation.email }}</td>
+            <td>{{ donation.phone }}</td>
+            <td>₹ {{ donation.amount }}</td>
+            <td>{{ donation.created_at|date:"d-m-Y" }}</td>
+
+            <td>
+                <a class="btn btn-primary btn-sm"
+                href="{% url 'edit_donation' donation.id %}">Edit</a>
+
+                <a class="btn btn-danger btn-sm"
+                href="{% url 'delete_donation' donation.id %}"
+                onclick="return confirm('Delete Donation?')">Delete</a>
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="6" class="text-center">No Donations Found</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+</div>
+
+<!-- VOLUNTEERS -->
+
+<div class="panel" id="volunteers">
+
+    <h4><i class="bi bi-people-fill"></i> Manage Volunteers</h4>
+
+    <form method="GET" action="/dashboard/" class="d-flex gap-2 mb-3 flex-wrap">
+
+        <input class="form-control search-box"
+        type="text"
+        name="volunteer_search"
+        placeholder="Search Volunteer"
+        value="{{ volunteer_search }}">
+
+        <button class="btn btn-success">Search</button>
+
+        <a href="/dashboard/" class="btn btn-secondary">Reset</a>
+
+    </form>
+
+    <table class="table table-bordered table-hover">
+
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for volunteer in volunteers %}
+
+        <tr>
+            <td>{{ volunteer.name }}</td>
+            <td>{{ volunteer.email }}</td>
+            <td>{{ volunteer.phone }}</td>
+            <td>{{ volunteer.age }}</td>
+            <td>{{ volunteer.gender }}</td>
+            <td>{{ volunteer.created_at|date:"d-m-Y" }}</td>
+
+            <td>
+                <a class="btn btn-primary btn-sm"
+                href="{% url 'edit_volunteer' volunteer.id %}">Edit</a>
+
+                <a class="btn btn-danger btn-sm"
+                href="{% url 'delete_volunteer' volunteer.id %}"
+                onclick="return confirm('Delete Volunteer?')">Delete</a>
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="7" class="text-center">No Volunteers Found</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+</div>
+
+<!-- MESSAGES -->
+
+<div class="panel" id="messages">
+
+    <h4><i class="bi bi-envelope-fill"></i> Contact Messages</h4>
+
+    <form method="GET" action="/dashboard/" class="d-flex gap-2 mb-3 flex-wrap">
+
+        <input class="form-control search-box"
+        type="text"
+        name="message_search"
+        placeholder="Search Message"
+        value="{{ message_search }}">
+
+        <button class="btn btn-success">Search</button>
+
+        <a href="/dashboard/" class="btn btn-secondary">Reset</a>
+
+    </form>
+
+    <table class="table table-bordered table-hover">
+
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Subject</th>
+            <th>Message</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for msg in messages %}
+
+        <tr>
+            <td>{{ msg.name }}</td>
+            <td>{{ msg.email }}</td>
+            <td>{{ msg.subject }}</td>
+            <td>{{ msg.message }}</td>
+            <td>{{ msg.created_at|date:"d-m-Y" }}</td>
+
+            <td>
+                <a class="btn btn-primary btn-sm"
+                href="{% url 'edit_message' msg.id %}">Edit</a>
+
+                <a class="btn btn-danger btn-sm"
+                href="{% url 'delete_message' msg.id %}"
+                onclick="return confirm('Delete Message?')">Delete</a>
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="6" class="text-center">No Messages Found</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+</div>
+
+{% endblock %}

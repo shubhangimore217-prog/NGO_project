@@ -1,0 +1,81 @@
+{% extends '1_base.html' %}
+
+{% block title %}Volunteer Registration | NGO Foundation{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <h1>Volunteer Registration</h1>
+    <p>Join Our Mission – Be The Change!</p>
+</section>
+
+<section class="volunteer-section">
+
+    <h2>Become A Volunteer</h2>
+
+    <p>
+        Join our NGO and help us make a positive difference
+        in society. Your time and support can change lives.
+    </p>
+
+    {% if success %}
+        <h3 style="color: green;">{{ success }}</h3>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Full Name</label>
+        <input type="text" name="name"
+        placeholder="Enter your full name" required>
+
+        <br><br>
+
+        <label>Email Address</label>
+        <input type="email" name="email"
+        placeholder="Enter your email" required>
+
+        <br><br>
+
+        <label>Mobile Number</label>
+        <input type="tel" name="phone"
+        placeholder="Enter mobile number" required>
+
+        <br><br>
+
+        <label>Age</label>
+        <input type="number" name="age"
+        placeholder="Enter your age" min="18" required>
+
+        <br><br>
+
+        <label>Gender</label>
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <br><br>
+
+        <label>Address</label>
+        <textarea name="address"
+        placeholder="Enter your address" required></textarea>
+
+        <br><br>
+
+        <label>Why Do You Want To Join Us?</label>
+        <textarea name="reason"
+        placeholder="Write your reason" required></textarea>
+
+        <br><br>
+
+        <button type="submit">Register Now</button>
+        <br></br>
+
+    </form>
+
+</section>
+
+{% endblock %}

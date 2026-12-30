@@ -1,0 +1,75 @@
+{% extends '1_base.html' %}
+{% load static %}
+
+{% block title %}Home | NGO Foundation{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Together We Can Make A Difference</h1>
+
+        <p>
+            Helping Poor Children, Supporting Families
+            And Creating A Better Future.
+        </p>
+
+        <a href="/donate/" class="btn">Donate Now ❤️</a>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about-home">
+    <h2>Welcome To NGO Foundation</h2>
+
+    <p>
+        Our NGO works for poor children, needy people
+        and the development of society.
+        Our aim is to bring happiness and hope to everyone.
+    </p>
+
+    <a href="/about/" class="btn">Know More</a>
+</section>
+
+<!-- Activities Section -->
+<section class="activities-home">
+
+    <h2>Our Activities</h2>
+
+    <div class="activity-container">
+
+        <div class="activity-box">
+            <img src="{% static 'images/education1.jpg' %}" alt="Child Education">
+            <h3>Child Education</h3>
+            <p>Helping children get a better education.</p>
+        </div>
+
+        <div class="activity-box">
+            <img src="{% static 'images/helping1.jpg' %}" alt="Helping People">
+            <h3>Helping People</h3>
+            <p>Supporting poor and needy families.</p>
+        </div>
+
+        <div class="activity-box">
+            <img src="{% static 'images/social-work.jpg' %}" alt="Social Work">
+            <h3>Social Work</h3>
+            <p>Working together for a better society.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Join Us Section -->
+<section class="about-home">
+    <h2>Be A Part Of Our Mission</h2>
+
+    <p>
+        Your small contribution can bring a big change
+        in someone's life. Join us and help make a better future.
+    </p>
+
+    <a href="/volunteer/" class="btn">Become A Volunteer</a>
+</section>
+
+{% endblock %}

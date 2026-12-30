@@ -1,0 +1,78 @@
+{% extends '1_base.html' %}
+{% load static %}
+
+{% block title %}About Us | NGO Foundation{% endblock %}
+
+{% block content %}
+
+<section style="background:#e8f5e9;padding:50px 20px;text-align:center;">
+    <h1 style="color:#14532d;">About Our NGO</h1>
+    <p>Helping People, Changing Lives</p>
+</section>
+
+<section style="padding:40px 8%;text-align:center;">
+
+    <h2 style="color:#14532d;">Who We Are</h2>
+
+    <p style="font-size:17px;line-height:1.8;">
+        NGO Foundation is a non-profit organization dedicated to
+        helping poor and needy people. Our mission is to bring
+        positive changes in society through education, healthcare,
+        women empowerment and social welfare activities.
+    </p>
+
+    <img src="{% static 'images/education.jpg' %}"
+         alt="NGO Social Work"
+         style="width:80%;max-width:650px;height:350px;
+         object-fit:cover;border-radius:12px;margin:25px 0;">
+
+</section>
+
+<section style="background:#f1f8e9;padding:40px 8%;">
+
+    <h2 style="text-align:center;color:#14532d;">What We Do</h2>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-top:30px;">
+
+        <div style="background:white;padding:25px;width:220px;text-align:center;border-radius:10px;">
+            <h3>📚 Education</h3>
+            <p>Supporting children's education and providing learning opportunities.</p>
+        </div>
+
+        <div style="background:white;padding:25px;width:220px;text-align:center;border-radius:10px;">
+            <h3>🏥 Healthcare</h3>
+            <p>Organizing health camps and supporting needy families.</p>
+        </div>
+
+        <div style="background:white;padding:25px;width:220px;text-align:center;border-radius:10px;">
+            <h3>👩 Women Empowerment</h3>
+            <p>Helping women become independent and confident.</p>
+        </div>
+
+        <div style="background:white;padding:25px;width:220px;text-align:center;border-radius:10px;">
+            <h3>🤝 Social Service</h3>
+            <p>Helping poor families and supporting community development.</p>
+        </div>
+
+    </div>
+</section>
+
+<section style="padding:40px 8%;text-align:center;">
+
+    <h2 style="color:#14532d;">Our Commitment</h2>
+
+    <p style="font-size:17px;line-height:1.8;">
+        We believe that every small effort can create a big difference.
+        With the support of donors, volunteers and our community,
+        we work towards building a better future for everyone.
+    </p>
+
+    <a href="/donate/"
+       style="display:inline-block;background:#14532d;color:white;
+       padding:12px 30px;text-decoration:none;border-radius:6px;margin-top:15px;">
+       Donate Now ❤️
+    </a>
+
+</section>
+
+{% endblock %}

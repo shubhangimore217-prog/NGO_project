@@ -1,0 +1,111 @@
+{% extends '1_base.html' %}
+{% load static %}
+
+{% block title %}Projects & Initiatives | NGO Foundation{% endblock %}
+
+{% block content %}
+
+<center>
+    <h1>Our Projects & Initiatives</h1>
+    <p>Our Projects For A Better Society</p>
+</center>
+
+<hr>
+
+<h2>1. Education For All</h2>
+
+<img src="{% static 'images/education.jpg' %}" width="300">
+
+<p>
+    Providing education and learning materials
+    to poor and needy children.
+</p>
+
+<details>
+    <summary>View Details</summary>
+    <p>
+        Our education project supports children with
+        books, notebooks, school supplies and educational
+        guidance. Our aim is to make education accessible
+        to every child.
+    </p>
+</details>
+
+<hr>
+
+<h2>2. Food Distribution Project</h2>
+
+<img src="{% static 'images/food1.jpg' %}" width="300">
+
+<p>
+    Helping poor families by providing food and essentials.
+</p>
+
+<details>
+    <summary>View Details</summary>
+    <p>
+        Through this project, we aim to support needy
+        families by distributing food and daily necessities.
+    </p>
+</details>
+
+<hr>
+
+<h2>3. Women Empowerment</h2>
+<img src="{% static 'images/women.jpg' %}" width="300">
+<p>
+    Supporting women through education and skill development.
+</p>
+<details>
+    <summary>View Details</summary>
+    <p>
+        We encourage women to become independent through
+        awareness, education and training activities.
+    </p>
+</details>
+
+<hr>
+
+<h2>4. Health Awareness Project</h2>
+<img src="{% static 'images/health2.jpg' %}" width="300">
+<p>
+    Promoting health, hygiene and healthy living.
+</p>
+
+<details>
+    <summary>View Details</summary>
+    <p>
+        We organize health awareness programs and
+        encourage people to follow healthy habits.
+    </p>
+</details>
+
+<hr>
+
+<h2>5. Green Environment Project</h2>
+<img src="{% static 'images/green.jpg' %}" width="300">
+<p>
+    Protecting nature through tree plantation and cleanliness.
+</p>
+
+<details>
+    <summary>View Details</summary>
+    <p>
+        We promote tree plantation, cleanliness drives
+        and environmental awareness.
+    </p>
+</details>
+
+<hr>
+
+    <h2>Support Our Projects</h2>
+    <img src="{% static 'images/support.jpg' %}" width="300">
+
+    <p>Your support can make a positive difference.</p>
+
+    <a href="/donate/">Donate Now</a>
+    |
+    <a href="/volunteer/">Join As Volunteer</a>
+<br></br>
+
+{% endblock %}
