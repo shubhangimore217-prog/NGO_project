@@ -36,6 +36,8 @@ urlpatterns = [
 
     path('dashboard/', views.dashboard, name='dashboard'),
 
+    path('donations/',views.donations_page, name='donations_page'),
+
     # Donation
     path('edit-donation/<int:id>/', views.edit_donation, name='edit_donation'),
     path('delete-donation/<int:id>/', views.delete_donation, name='delete_donation'),
@@ -51,7 +53,7 @@ urlpatterns = [
     path('admin-login/', views.admin_login, name='admin_login'),
 
     path('admin-logout/', views.admin_logout, name='admin_logout'),
-    
+
     path('home/', views.home, name='home_page'),
 
 ]

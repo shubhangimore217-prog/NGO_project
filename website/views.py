@@ -170,6 +170,26 @@ def dashboard(request):
     })
 
 
+# DONATIONS ADMIN PAGE
+@staff_member_required(login_url='/admin/login/')
+def donations_page(request):
+
+    donation_search = request.GET.get('donation_search', '')
+
+    donations = Donation.objects.all().order_by('-created_at')
+
+    if donation_search:
+        donations = donations.filter(
+            Q(name__icontains=donation_search) |
+            Q(email__icontains=donation_search) |
+            Q(phone__icontains=donation_search)
+        )
+
+    return render(request, 'donations.html', {
+        'donations': donations,
+        'donation_search': donation_search,
+    })
+
 # EDIT DONATION
 @staff_member_required(login_url='/admin/login/')
 def edit_donation(request, id):
